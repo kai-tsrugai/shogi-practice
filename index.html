@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1f1a14">
+<title>将棋れんしゅう</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50 2,94 18,100 100,0 100,6 18' fill='%23edc276' stroke='%238a5a1e' stroke-width='5'/><text x='50' y='72' font-size='58' text-anchor='middle' font-family='serif' font-weight='900' fill='%232b1604'>王</text></svg>">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════ メニュー ══════ -->
+  <section id="screen-menu" class="screen active">
+    <header class="topbar">
+      <div class="brand"><span class="logo">王</span>将棋れんしゅう</div>
+      <button class="icon-btn" id="btn-settings" aria-label="せってい">⚙ せってい</button>
+    </header>
+    <div class="hero">
+      <h1>将棋れんしゅう</h1>
+      <p>コンピュータと対局したり、詰将棋で王手のコツをおぼえよう</p>
+    </div>
+    <div class="menu-cards">
+      <button class="menu-card" id="menu-game">
+        <span class="emoji">♟️</span>
+        <span><h2>コンピュータと対局</h2><p>本将棋のルールで、コンピュータと対局。ヒントや待ったも使えるよ。</p></span>
+      </button>
+      <button class="menu-card tsume" id="menu-tsume">
+        <span class="emoji">🏆</span>
+        <span><h2>詰将棋（一手詰め）</h2><p>王手をかけて玉を詰ませる練習。24問にチャレンジ！</p></span>
+      </button>
+      <button class="menu-card" id="menu-guide">
+        <span class="emoji">📖</span>
+        <span><h2>駒の動き方</h2><p>歩・金・銀・飛車・角…ぜんぶの駒の動きを図で確認。</p></span>
+      </button>
+    </div>
+    <div class="menu-foot">将棋れんしゅう v1.0</div>
+  </section>
+
+  <!-- ══════ 対局 ══════ -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="game-back">← メニュー</button>
+      <div class="brand" style="font-size:17px">コンピュータと対局</div>
+      <button class="icon-btn" id="game-guide">📖 駒の動き</button>
+    </header>
+    <div class="game-layout">
+      <div class="board-area">
+        <div class="player-bar" id="bar-gote">
+          <div class="who"><span class="avatar">🤖</span><span id="gote-name">コンピュータ</span></div>
+          <div class="captured" id="hand-gote"></div>
+        </div>
+        <div id="board-game"></div>
+        <div class="player-bar" id="bar-sente">
+          <div class="who"><span class="avatar">😊</span><span>あなた（先手）</span></div>
+          <div class="captured" id="hand-sente"></div>
+        </div>
+        <div class="result-overlay" id="game-result">
+          <div class="result-card">
+            <div class="big" id="result-emoji">🎉</div>
+            <h3 id="result-title">あなたの勝ち！</h3>
+            <p id="result-desc"></p>
+            <button class="btn primary" id="result-again">もう一局</button>
+            <button class="btn ghost" id="result-menu">メニューへ</button>
+          </div>
+        </div>
+      </div>
+      <div class="status" id="game-status">あなたの番です</div>
+      <div class="controls">
+        <button class="btn blue" id="btn-hint">💡 ヒント</button>
+        <button class="btn" id="btn-undo">↩ 待った</button>
+        <button class="btn" id="btn-resign">🏳 投了</button>
+        <button class="btn green" id="btn-newgame">🔄 最初から</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ 詰将棋 ══════ -->
+  <section id="screen-tsume" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="tsume-back">← メニュー</button>
+      <div class="brand" style="font-size:17px">詰将棋（一手詰め）</div>
+      <button class="icon-btn" id="tsume-guide">📖 駒の動き</button>
+    </header>
+    <div class="game-layout">
+      <div class="puzzle-head" style="width:100%">
+        <div class="level-badge" id="tsume-level">レベル1</div>
+        <div style="font-weight:800" id="tsume-count">もんだい 1 / 24</div>
+      </div>
+      <div class="puzzle-title" id="tsume-title">金の頭おし</div>
+      <div class="board-area">
+        <div class="player-bar" id="tsume-bar-gote">
+          <div class="who"><span class="avatar">👑</span><span>玉（相手）</span></div>
+          <div class="captured" id="tsume-hand-gote"></div>
+        </div>
+        <div id="board-tsume"></div>
+        <div class="player-bar active" id="tsume-bar-sente">
+          <div class="who"><span class="avatar">😊</span><span>あなた（攻め方）</span></div>
+          <div class="captured" id="tsume-hand-sente"></div>
+        </div>
+        <div class="result-overlay" id="tsume-result">
+          <div class="result-card">
+            <div class="big" id="tsume-result-emoji">🎉</div>
+            <h3 id="tsume-result-title">せいかい！</h3>
+            <p id="tsume-result-desc"></p>
+            <button class="btn primary" id="tsume-next">つぎのもんだい →</button>
+            <button class="btn ghost" id="tsume-retry">もういちど見る</button>
+          </div>
+        </div>
+      </div>
+      <div class="puzzle-feedback" id="tsume-feedback">王手をかけて、玉を詰まらせよう！</div>
+      <div class="puzzle-hint" id="tsume-hint">💡 …</div>
+      <div class="controls">
+        <button class="btn blue" id="tsume-btn-hint">💡 ヒント</button>
+        <button class="btn" id="tsume-btn-prev">← まえ</button>
+        <button class="btn" id="tsume-btn-next">つぎ →</button>
+        <button class="btn green" id="tsume-btn-reset">🔄 やりなおし</button>
+      </div>
+      <div class="progress-dots" id="tsume-dots"></div>
+    </div>
+  </section>
+
+  <!-- ══════ 駒の動き方 ══════ -->
+  <section id="screen-guide" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="guide-back">← もどる</button>
+      <div class="brand" style="font-size:17px">駒の動き方</div>
+      <span style="width:70px"></span>
+    </header>
+    <div class="guide-grid" id="guide-grid"></div>
+    <div class="guide-detail" id="guide-detail"></div>
+  </section>
+
+</div>
+
+<!-- ══════ 難易度選択モーダル ══════ -->
+<div class="modal-back" id="modal-diff">
+  <div class="modal">
+    <h3>🤖 つよさをえらぶ</h3>
+    <p>コンピュータの強さをえらんでね。あとから「最初から」で何度でもやり直せるよ。</p>
+    <div class="diff-list">
+      <button class="diff-btn" data-level="easy"><span class="stars">⭐</span><span><b>入門</b><span>はじめての子におすすめ。ゆるやか</span></span></button>
+      <button class="diff-btn" data-level="normal"><span class="stars">⭐⭐</span><span><b>初級</b><span>2手先を考える。ちょっと手ごわい</span></span></button>
+      <button class="diff-btn" data-level="hard"><span class="stars">⭐⭐⭐</span><span><b>中級</b><span>3手先を考える。本格派むけ</span></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 成り選択モーダル ══════ -->
+<div class="modal-back" id="modal-promote">
+  <div class="modal">
+    <h3>成りますか？</h3>
+    <p id="promote-desc">駒を「成った駒」にパワーアップできます。</p>
+    <button class="btn primary" id="promote-yes">成る！</button>
+    <button class="btn" id="promote-no">成らない</button>
+    <button class="btn ghost" id="promote-cancel">やめる</button>
+  </div>
+</div>
+
+<!-- ══════ 設定モーダル ══════ -->
+<div class="modal-back" id="modal-settings">
+  <div class="modal">
+    <h3>⚙ せってい</h3>
+    <div class="toggle-row"><span>🔊 効果音をならす</span><label class="switch"><input type="checkbox" id="set-sound" checked><span></span></label></div>
+    <div class="toggle-row"><span>✨ ヒントを自動で表示</span><label class="switch"><input type="checkbox" id="set-autohint"><span></span></label></div>
+    <p>「ヒントを自動で表示」をオンにすると、対局中にあなたが動かせる駒が少し光ります。</p>
+    <button class="btn primary" id="settings-close">とじる</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/sfx.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/problems.js"></script>
+<script src="js/board.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
